@@ -1,35 +1,27 @@
-
-// define pins
-#define stepPin 2
-#define stepPin 5
+const int laserPin = 5;             // Laser emiter pin
+const int photoResistorPin = 34;    // Photo Resistor pin
+int value;
+int count = 0;                      // initialize count at 0
 void setup() {
-  // put your setup code here, to run once:
+  // Setup code that is initialized at the start of the program.
+  Serial.begin(9600);
+  pinMode(laserPin, OUTPUT);
 
-  pinMode(stepPin, OUTPUT);
-  pinMode(dirPin, OUTPUT);
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-  digitalWrite(dirPin, HIGH); // Enables the motor to move ??? CW or CCW
-  // make 200 pulses for 1 full cycle rotation
-  for (int x = 0; x < 200, x++) {
-    digitalWrite(stepPin, HIGH);
-    delayMicroseconds(700);
-    digitalWrite(stepPin, LOW);
-    delayMicroseconds(700);
+  // Main code of the Conveyor Counter
+  digitalWrite(laserPin, HIGH);
+  value = analogRead(photoResistorPin);
+  Serial.println("Analaog Value: ");
+  Serial.println(value);
+  if (value > 1400) {
+    Serial.println("Blocked");
+    count++;
+    Serial.println(count);
+  } else if (value < 1400) {
+    Serial.println("Clear");
   }
-
   delay(1000);
 
-  digitalWrite(dirPin, LOW); // Enables the motor to move ??? CW or CCW
-  // make 400 pulses for 2 full cycle rotations
-  for (int x = 0; x < 400, x++) {
-    digitalWrite(stepPin, HIGH);
-    delayMicroseconds(500);
-    digitalWrite(stepPin, LOW);
-    delayMicroseconds(500);
-  }
-
-  delay(1000);
 }
