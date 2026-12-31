@@ -1,27 +1,37 @@
-const int laserPin = 5;             // Laser emiter pin
-const int photoResistorPin = 34;    // Photo Resistor pin
+const int laserPin = 5;
+const int photoResistorPin = 34;
 int value;
-int count = 0;                      // initialize count at 0
+int blockedCounter = 0;
+int partCount = 0;
+
 void setup() {
-  // Setup code that is initialized at the start of the program.
+  // put your setup code here, to run once:
   Serial.begin(9600);
   pinMode(laserPin, OUTPUT);
-
 }
 
 void loop() {
-  // Main code of the Conveyor Counter
+  // put your main code here, to run repeatedly:
   digitalWrite(laserPin, HIGH);
   value = analogRead(photoResistorPin);
-  Serial.println("Analaog Value: ");
+  Serial.println("Analog Value: ");     // see the value of the photoresistor
   Serial.println(value);
-  if (value > 1400) {
+
+  if (value > 1400) {                   // 1400 is the value when a part is between the laser & photo resistor
     Serial.println("Blocked");
-    count++;
-    Serial.println(count);
-  } else if (value < 1400) {
+    blockedCounter++;
+    Serial.println(partCount);
+  } else if (value < 1400) {            // No object is in between the laser & photo resistor
     Serial.println("Clear");
+    if (blockedCounter > 0) {
+      blockedCounter = 0;
+      partCount++;
+    } else {
+      blockedCounter = 0;
+    }
+    Serial.println("Part Count: ");
+    Serial.print(partCount);            // Register the count after the object has left the belt
   }
-  delay(1000);
+  delay(75);                            // Small delay to contantly check if an object is in between the laser & photo resistor
 
 }
